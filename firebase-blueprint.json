@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Product": {
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "price": { "type": "number" },
+        "category": { "type": "string" }
+      }
+    },
+    "Order": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "total": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    },
+    "User": {
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/products/{productId}": {
+        "entity": "Product",
+        "read": "allow",
+        "write": "allow if request.auth != null"
+      },
+      "/orders/{orderId}": {
+        "entity": "Order",
+        "read": "allow if request.auth != null",
+        "write": "allow if request.auth != null"
+      },
+      "/users/{userId}": {
+        "entity": "User",
+        "read": "allow if request.auth != null",
+        "write": "allow if request.auth != null"
+      }
+    }
+  }
+}
